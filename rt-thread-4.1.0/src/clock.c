@@ -20,8 +20,9 @@
 #include <rthw.h>
 #include <rtthread.h>
 
+extern int boot_hartid;
 #ifdef RT_USING_SMP
-#define rt_tick rt_cpu_index(0)->tick
+#define rt_tick rt_cpu_index(boot_hartid)->tick
 #else
 static volatile rt_tick_t rt_tick = 0;
 #endif /* RT_USING_SMP */

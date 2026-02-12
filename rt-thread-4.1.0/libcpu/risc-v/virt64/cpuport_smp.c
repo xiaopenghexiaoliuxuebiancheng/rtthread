@@ -151,21 +151,24 @@ extern int rt_hw_tick_init(void);
 extern int rt_hw_clint_ipi_enable(void);
 void secondary_cpu_c_start(void)
 {
+    // rt_kprintf("smp:rt_hw_spin_lock\n");
     rt_hw_spin_lock(&_cpus_lock);
 
     /* initialize interrupt controller */
+    // rt_kprintf("smp:rt_hw_scondary_interrupt_init\n");
     rt_hw_scondary_interrupt_init();
-
+    // rt_kprintf("smp:rt_hw_tick_init\n");
     rt_hw_tick_init();
-
+    // rt_kprintf("smp:rt_hw_clint_ipi_enable\n");
     rt_hw_clint_ipi_enable();
     // rt_hw_ipi_enable();
-
+    // rt_kprintf("smp:rt_system_scheduler_start\n");
     rt_system_scheduler_start();
 }
 
 void rt_hw_secondary_cpu_idle_exec(void)
 {
     asm volatile ("wfi");
+    // rt_kprintf("L1\n");
 }
 #endif /*RT_USING_SMP*/

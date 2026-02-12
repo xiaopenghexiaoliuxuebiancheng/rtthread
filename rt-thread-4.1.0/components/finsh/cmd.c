@@ -243,12 +243,14 @@ long list_thread(void)
 #endif
                     // 添加线程 CPU 使用率列
                     rt_kprintf(" %3d%%\n", thread->user_cpu_usage);
+                    
                 }
             }
         }
     }
     while (next != (rt_list_t *)RT_NULL);
-
+    rt_kprintf("rt_cpu_index(0)->tick:%d\n",rt_cpu_index(0)->tick);
+    rt_kprintf("rt_cpu_index(1)->tick:%d\n",rt_cpu_index(1)->tick);
     return 0;
 }
 MSH_CMD_EXPORT(list_thread, list thread);

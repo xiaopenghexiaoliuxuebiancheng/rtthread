@@ -50,6 +50,8 @@ void cpu_usage_calc_callback(void *parameter)
 
         node = node->next;
     }
+    rt_kprintf("rt_cpu_index(0)->tick:%d\n",rt_cpu_index(0)->tick);
+    rt_kprintf("rt_cpu_index(1)->tick:%d\n",rt_cpu_index(1)->tick);
 
     rt_exit_critical();
 }
@@ -82,4 +84,5 @@ int cpu_usage_init(void)
     }
     
     return 0;
-}INIT_APP_EXPORT(cpu_usage_init);
+}
+// INIT_APP_EXPORT(cpu_usage_init);

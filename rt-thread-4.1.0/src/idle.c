@@ -243,8 +243,9 @@ static void rt_defunct_execute(void)
 
 static void rt_thread_idle_entry(void *parameter)
 {
+    extern int boot_hartid;
 #ifdef RT_USING_SMP
-    if (rt_hw_cpu_id() != 0)
+    if (rt_hw_cpu_id() != boot_hartid)
     {
         while (1)
         {
